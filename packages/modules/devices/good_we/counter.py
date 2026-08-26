@@ -24,10 +24,10 @@ class GoodWeCounter:
 
     def update(self):
         with self.__tcp_client:
-            power_factors = [
-                val / 1000 for val in self.__tcp_client.read_holding_registers(36010,
-                                                                               [ModbusDataType.UINT_16]*3,
-                                                                               unit=self.__modbus_id)]
+            power_factors = []
+            #     val / 1000 for val in self.__tcp_client.read_holding_registers(36010,
+            #                                                                    [ModbusDataType.INT_16]*3,
+            #                                                                    unit=self.__modbus_id)]
             exported = self.__tcp_client.read_holding_registers(
                 36015, ModbusDataType.FLOAT_32, unit=self.__modbus_id)
             imported = self.__tcp_client.read_holding_registers(
