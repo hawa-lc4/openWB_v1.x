@@ -24,7 +24,7 @@ class GoodWeCounter:
 
     def update(self):
         with self.__tcp_client:
-            power_factors = []
+            # power_factors = []
             #     val / 1000 for val in self.__tcp_client.read_holding_registers(36010,
             #                                                                    [ModbusDataType.INT_16]*3,
             #                                                                    unit=self.__modbus_id)]
@@ -38,16 +38,14 @@ class GoodWeCounter:
                                                                              unit=self.__modbus_id)]
             power = self.__tcp_client.read_holding_registers(36008, ModbusDataType.INT_16, unit=self.__modbus_id) * -1
 
-            frequency = self.__tcp_client.read_holding_registers(
-                36014, ModbusDataType.UINT_16, unit=self.__modbus_id) / 100
+            # frequency = self.__tcp_client.read_holding_registers(
+            #     36014, ModbusDataType.UINT_16, unit=self.__modbus_id) / 100
 
         counter_state = CounterState(
             powers=powers,
             imported=imported,
             exported=exported,
-            power=power,
-            power_factors=power_factors,
-            frequency=frequency
+            power=power
         )
         self.store.set(counter_state)
 
