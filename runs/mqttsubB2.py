@@ -109,17 +109,32 @@ def on_message(client: mqtt.Client, userdata, msg: mqtt.MQTTMessage):
                     medianCountB2 = 1
                     medianPowerB2 = 0
                     medianSocB2 = 0
-                    if (battWatt >= 0 and battWatt < 250):
-                        if ((evuWatt + newPwrB2) < -250):
+                    # wenn Batt1 kaum arbeitet hat sie eine Erhaltungsleistung um die 30 Watt
+                    if (battWatt >= 0 and battWatt < 150):
+                        # wenn Batt1 voll geladen ist, lade Batt2 bei Einspeisung weiter
+                        if ((evuWatt + newPwrB2) < -150):
                             newPwrB2 = int((evuWatt + newPwrB2) / 2)
+                        # wenn Batt1 entladen ist, kompensiere Bezug aus Batt2
+                        elif (evuWatt - newPwrB2 >= 50):
+                            newPwrB2 = newPwrB2 + ((evuWatt - 50) / 2)
+                        elif (evuWatt - newPwrB2 <= 0):
+                            newPwrB2 = newPwrB2 + ((evuWatt - 10) / 2)
                         else:
-                            newPwrB2 = 0
-                    elif (battWatt >= 250 and evuWatt < 250):
+                            newPwrB2 = newPwrB2
+                    # wenn Batt1 normal lädt, lade auch Batt2 mit Faktor
+                    elif (battWatt >= 150 and evuWatt < 150):
                         newPwrB2=int(battWatt * -0.25)
-                    elif (battWatt <= -250):
+                    # wenn Batt1 normal entlädt, entlade auch Batt2 mit Faktor
+                    elif (battWatt <= -150):
                         newPwrB2=int(battWatt * -0.145)
+                    # wenn Batt1 mit geringer Leistung arbeitet, verwende Batt2 nicht
                     else:
                         newPwrB2 = 0
+                        
+                    if (newPwrB2 > 1500):
+                        newPwrB2 = 1500
+                    if (newPwrB2 < -1200):
+                        newPwrB2 = -1200
                     client.publish(str(B2_top1p), str(newPwrB2), qos=0, retain=True)
 
             # clear all set topics if not already done
