@@ -41,10 +41,18 @@ class JsonBatSetup(ComponentSetup[JsonBatConfiguration]):
 
 
 class JsonCounterConfiguration:
-    def __init__(self, jq_power: str = "", jq_exported: Optional[str] = None, jq_imported: Optional[str] = None):
+    def __init__(self, jq_power: str = "", jq_exported: Optional[str] = None, jq_imported: Optional[str] = None,
+                jq_powerl1: Optional[str] = None, jq_powerl2: Optional[str] = None, jq_powerl3: Optional[str] = None,
+                jq_voltagel1: Optional[str] = None, jq_voltagel2: Optional[str] = None, jq_voltagel3: Optional[str] = None):
         self.jq_power = jq_power
         self.jq_exported = jq_exported
         self.jq_imported = jq_imported
+        self.jq_powerl1 = jq_powerl1
+        self.jq_powerl2 = jq_powerl2
+        self.jq_powerl3 = jq_powerl3
+        self.jq_voltagel1 = jq_voltagel1
+        self.jq_voltagel2 = jq_voltagel2
+        self.jq_voltagel3 = jq_voltagel3
 
 
 class JsonCounterSetup(ComponentSetup[JsonCounterConfiguration]):

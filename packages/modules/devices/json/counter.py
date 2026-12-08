@@ -25,16 +25,28 @@ class JsonCounter:
 
         power = float(jq.compile(config.jq_power).input(response).first())
         # ToDo: add current or power per phase
-        if config.jq_exported is None or config.jq_exported is None:
+        if config.jq_exported is None or config.jq_imported is None:
             imported, exported = self.sim_counter.sim_count(power)
         else:
             imported = float(jq.compile(config.jq_imported).input(response).first())
             exported = float(jq.compile(config.jq_exported).input(response).first())
 
+        powers = [0]*3
+        powers[0] = float(jq.compile(config.jq_powerl1).input(response).first())
+        powers[1] = float(jq.compile(config.jq_powerl2).input(response).first())
+        powers[2] = float(jq.compile(config.jq_powerl3).input(response).first())
+
+        voltages = [0]*3
+        voltages[0] = float(jq.compile(config.jq_voltagel1).input(response).first())
+        voltages[1] = float(jq.compile(config.jq_voltagel2).input(response).first())
+        voltages[2] = float(jq.compile(config.jq_voltagel3).input(response).first())
+
         counter_state = CounterState(
             imported=imported,
             exported=exported,
-            power=power
+            power=power,
+            powers=powers,
+            voltages=voltages
         )
         self.store.set(counter_state)
 

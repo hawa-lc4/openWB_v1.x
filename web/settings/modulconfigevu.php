@@ -814,6 +814,7 @@
 								});
 							</script>
 						</div>
+						<!-- json begin -->
 						<div id="wattbezugjson" class="hide">
 							<div class="form-group">
 								<div class="form-row mb-1">
@@ -855,8 +856,47 @@
 										</span>
 									</div>
 								</div>
+
+								<div class="form-row mb-1">
+									<label for="bezugjsonl1watt" class="col-md-4 col-form-label">Json Abfrage für L1 Watt</label>
+									<div class="col">
+										<input class="form-control" type="text" name="bezugjsonl1watt" id="bezugjsonl1watt" value="<?php echo htmlspecialchars($bezugjsonl1wattold) ?>">
+									</div>
+								</div>
+								<div class="form-row mb-1">
+									<label for="bezugjsonl2watt" class="col-md-4 col-form-label">Json Abfrage für L2 Watt</label>
+									<div class="col">
+										<input class="form-control" type="text" name="bezugjsonl2watt" id="bezugjsonl2watt" value="<?php echo htmlspecialchars($bezugjsonl2wattold) ?>">
+									</div>
+								</div>
+								<div class="form-row mb-1">
+									<label for="bezugjsonl3watt" class="col-md-4 col-form-label">Json Abfrage für L3 Watt</label>
+									<div class="col">
+										<input class="form-control" type="text" name="bezugjsonl3watt" id="bezugjsonl3watt" value="<?php echo htmlspecialchars($bezugjsonl3wattold) ?>">
+									</div>
+								</div>
+								<div class="form-row mb-1">
+									<label for="bezugjsonl1voltage" class="col-md-4 col-form-label">Json Abfrage für L1 Volt</label>
+									<div class="col">
+										<input class="form-control" type="text" name="bezugjsonl1voltage" id="bezugjsonl1voltage" value="<?php echo htmlspecialchars($bezugjsonl1voltageold) ?>">
+									</div>
+								</div>
+								<div class="form-row mb-1">
+									<label for="bezugjsonl2voltage" class="col-md-4 col-form-label">Json Abfrage für L2 Volt</label>
+									<div class="col">
+										<input class="form-control" type="text" name="bezugjsonl2voltage" id="bezugjsonl2voltage" value="<?php echo htmlspecialchars($bezugjsonl2voltageold) ?>">
+									</div>
+								</div>
+								<div class="form-row mb-1">
+									<label for="bezugjsonl3voltage" class="col-md-4 col-form-label">Json Abfrage für L3 Volt</label>
+									<div class="col">
+										<input class="form-control" type="text" name="bezugjsonl3voltage" id="bezugjsonl3voltage" value="<?php echo htmlspecialchars($bezugjsonl3voltageold) ?>">
+									</div>
+								</div>
+
 							</div>
 						</div>
+						<!-- json end -->
 						<div id="wattbezugsolarlog" class="hide">
 							<div class="card-text alert alert-info">
 								Die zugehörige IP Adresse ist im PV Modul einzustellen.

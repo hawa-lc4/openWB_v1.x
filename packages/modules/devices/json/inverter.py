@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import logging
+import os
 from typing import Dict, Union
 
 import jq
@@ -11,6 +13,7 @@ from modules.common.simcount import SimCounter
 from modules.common.store import get_inverter_value_store
 from modules.devices.json.config import JsonInverterSetup
 
+log = logging.getLogger("inv"+__name__)
 
 class JsonInverter:
     def __init__(self, device_id: int, component_config: Union[Dict, JsonInverterSetup]) -> None:
@@ -22,10 +25,13 @@ class JsonInverter:
 
     def update(self, response) -> None:
         config = self.component_config.configuration
+        log.warning("dbg1 Response: %s", response)
+        log.warning("dbg2 jq_power: %s", config.jq_power)
 
         power = float(jq.compile(config.jq_power).input(response).first())
         if power >= 0:
             power = power * -1
+        log.warning("dbg3 jq_exported: %s", config.jq_exported)
         if config.jq_exported is None:
             _, exported = self.sim_counter.sim_count(power)
         else:
@@ -35,6 +41,7 @@ class JsonInverter:
             power=power,
             exported=exported
         )
+        log.warning("dbg4 Done.")
         self.store.set(inverter_state)
 
 

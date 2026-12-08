@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Abfrage von Komponenten per json ist sehr langsam; PV mit 2 Parametern braucht ca. 1 Sekunde,
+# Counter mit 9 Parametern ca. 5 Sekunden.          Warum dauert das soo lange??
+# Ursache ist vermutlich der extrem langsame Aufruf von Python3 jq --> mit sub-prozess von Shell probieren!
 import logging
 from typing import List, Union, Iterable
 
@@ -35,8 +38,10 @@ def create_device(device_config: Json):
 
     def update_components(components: Iterable[JsonComponent]):
         response = req.get_http_session().get(device_config.configuration.url, timeout=5).json()
+        # log.warning("dbg1 Response: %s", response)
         for component in components:
             component.update(response)
+        # log.warning("dbg2 Components done")
 
     return ConfigurableDevice(
         device_config,
@@ -56,13 +61,19 @@ def read_legacy_bat(ip_address: str, jq_power: str, jq_soc: str):
     read_legacy(ip_address, bat.component_descriptor.configuration_factory(id=None, configuration=config))
 
 
-def read_legacy_counter(ip_address: str, jq_power: str, jq_imported: str, jq_exported: str):
+def read_legacy_counter(ip_address: str, jq_power: str, jq_imported: str, jq_exported: str,
+                        jq_powerl1: str, jq_powerl2: str, jq_powerl3: str,
+                        jq_voltagel1: str, jq_voltagel2: str, jq_voltagel3: str):
     config = JsonCounterConfiguration(jq_power=jq_power,
                                       jq_imported=None if jq_imported == "" else jq_imported,
-                                      jq_exported=None if jq_exported == "" else jq_exported)
-    read_legacy(
-        ip_address,
-        counter.component_descriptor.configuration_factory(id=None, configuration=config))
+                                      jq_exported=None if jq_exported == "" else jq_exported,
+                                      jq_powerl1=None if jq_powerl1 == "" else jq_powerl1,
+                                      jq_powerl2=None if jq_powerl2 == "" else jq_powerl2,
+                                      jq_powerl3=None if jq_powerl3 == "" else jq_powerl3,
+                                      jq_voltagel1=None if jq_voltagel1 == "" else jq_voltagel1,
+                                      jq_voltagel2=None if jq_voltagel2 == "" else jq_voltagel2,
+                                      jq_voltagel3=None if jq_voltagel3 == "" else jq_voltagel3)
+    read_legacy(ip_address,counter.component_descriptor.configuration_factory(id=None, configuration=config))
 
 
 def read_legacy_inverter(ip_address: str, jq_power: str, jq_exported: str, num: int):

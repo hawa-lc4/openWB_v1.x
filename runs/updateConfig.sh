@@ -478,6 +478,36 @@ updateConfig(){
 	else
 		sed -i "/bezugjsonwatt='/b; s/^bezugjsonwatt=\(.*\)/bezugjsonwatt=\'\1\'/g" $ConfigFile
 	fi
+	if ! grep -Fq "bezugjsonl1watt=" $ConfigFile; then
+		echo "bezugjsonl1watt='.watt'" >> $ConfigFile
+	else
+		sed -i "/bezugjsonl1watt='/b; s/^bezugjsonl1watt=\(.*\)/bezugjsonl1watt=\'\1\'/g" $ConfigFile
+	fi
+	if ! grep -Fq "bezugjsonl2watt=" $ConfigFile; then
+		echo "bezugjsonl2watt='.watt'" >> $ConfigFile
+	else
+		sed -i "/bezugjsonl2watt='/b; s/^bezugjsonl2watt=\(.*\)/bezugjsonl2watt=\'\1\'/g" $ConfigFile
+	fi
+	if ! grep -Fq "bezugjsonl3watt=" $ConfigFile; then
+		echo "bezugjsonl3watt='.watt'" >> $ConfigFile
+	else
+		sed -i "/bezugjsonl3watt='/b; s/^bezugjsonl3watt=\(.*\)/bezugjsonl3watt=\'\1\'/g" $ConfigFile
+	fi
+	if ! grep -Fq "bezugjsonl1voltage=" $ConfigFile; then
+		echo "bezugjsonl1voltage='.volt'" >> $ConfigFile
+	else
+		sed -i "/bezugjsonl1voltage='/b; s/^bezugjsonl1voltage=\(.*\)/bezugjsonl1voltage=\'\1\'/g" $ConfigFile
+	fi
+	if ! grep -Fq "bezugjsonl2voltage=" $ConfigFile; then
+		echo "bezugjsonl2voltage='.volt'" >> $ConfigFile
+	else
+		sed -i "/bezugjsonl2voltage='/b; s/^bezugjsonl2voltage=\(.*\)/bezugjsonl2voltage=\'\1\'/g" $ConfigFile
+	fi
+	if ! grep -Fq "bezugjsonl3voltage=" $ConfigFile; then
+		echo "bezugjsonl3voltage='.volt'" >> $ConfigFile
+	else
+		sed -i "/bezugjsonl3voltage='/b; s/^bezugjsonl3voltage=\(.*\)/bezugjsonl3voltage=\'\1\'/g" $ConfigFile
+	fi
 	if ! grep -Fq "bezugjsonkwh=" $ConfigFile; then
 		echo "bezugjsonkwh='.kwh'" >> $ConfigFile
 	else
