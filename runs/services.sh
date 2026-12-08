@@ -15,7 +15,7 @@ stop() {
 	local service_pattern='^python.*/(modbusserver|smarthomehandler|smarthomemq|mqttsub|mqttsubB2|isss|buchse|legacy_run_server|rseDaemon|pushButtonsDaemon|rfidDaemon|readrfid)\.py'
 	sudo pkill -f "$service_pattern"
 	# Wait until all services terminated (max 10 seconds)
-	pgrep -f "$service_pattern" | timeout 10 xargs -n1 -I'{}' tail -f --pid="{}" /dev/null
+	pgrep -f "$service_pattern" | timeout 10 xargs -I'{}' -n1 tail -f --pid="{}" /dev/null
 	openwbDebugLog "MAIN" 0 "OpenWB services stopped"
 }
 
