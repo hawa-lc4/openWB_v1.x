@@ -37,12 +37,12 @@ def get_serial():
     with open('/proc/cpuinfo', 'r') as f:
         for line in f:
             if line[0:6] == 'Serial':
-                return line[11:27]
+                return line[10:26]
         return "0000000000000002"
 
 
 mqtt_broker_ip = "localhost"
-client = mqtt.Client("openWB-mqttsubB2-" + get_serial())
+client = mqtt.Client("openWB-mqttsubB2-" + get_serial() + "2")
 medianInterval = 7
 medianCountB2 = 1
 medianPowerB2 = 0

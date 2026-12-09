@@ -553,10 +553,22 @@ loadvars() {
 			pv1vorhanden="1"
 			echo "$pvwatt" > ramdisk/pv1watt
 		fi
+		if [[ $speichermodul_2 = "speicher_hoymiles" ]] ; then
+			speicherleistung2=$(</var/www/html/openWB/ramdisk/speicherleistung2)
+			speicherleistung2=${speicherleistung2//.*/}
+			speichersoc2=$(</var/www/html/openWB/ramdisk/speichersoc2)
+			speichersoc2=${speichersoc2//.*/}
+			speicher2vorhanden="1"
+			echo 1 > /var/www/html/openWB/ramdisk/speicher2vorhanden
+		else
+			speicher2vorhanden="0"
+			echo 0 > /var/www/html/openWB/ramdisk/speicher2vorhanden
+		fi
 	else
 		speichervorhanden="0"
 		echo 0 > /var/www/html/openWB/ramdisk/speichervorhanden
 	fi
+
 	#addition pv nach Speicherauslesung
 	if ((pv2vorhanden == 1)); then
 		pv1watt=$(</var/www/html/openWB/ramdisk/pv1watt)
@@ -1580,6 +1592,12 @@ loadvars() {
 		tempPubList="${tempPubList}\nopenWB/housebattery/boolHouseBatteryConfigured=${speichervorhanden}"
 		echo "$speichervorhanden" > ramdisk/mqttspeichervorhanden
 	fi
+	ospeicher2vorhanden=$(<ramdisk/mqttspeicher2vorhanden)
+	if ((ospeicher2vorhanden != speicher2vorhanden)); then
+		tempPubList="${tempPubList}\nopenWB/housebattery/boolHouseBattery2Configured=${speicher2vorhanden}"
+		echo "$speicher2vorhanden" > ramdisk/mqttspeicher2vorhanden
+	fi
+
 	opv1vorhanden=$(<ramdisk/mqttpv1vorhanden)
 	if ((opv1vorhanden != pv1vorhanden)); then
 		tempPubList="${tempPubList}\nopenWB/pv/1/boolPVConfigured=${pv1vorhanden}"

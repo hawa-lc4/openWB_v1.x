@@ -59,12 +59,12 @@ def get_serial():
 
 
 mqtt_broker_ip = "localhost"
-client = mqtt.Client("openWB-mqttsub-" + get_serial())
+client = mqtt.Client("openWB-mqttsub-" + get_serial() + "0")
 ip_allowed = r'^[0-9.]+$'
 name_allowed = r'^[a-zA-Z ]+$'
 name_number_allowed = r'^[0-9a-zA-Z ]+$'
 email_allowed = r'^([\w\.]+)([\w]+)@(\w{2,})\.(\w{2,})$'
-
+client.publish(B2_top1, "mqtt_ctrl", qos=2, retain=True)
 
 Validator = Callable[[str], Any]
 
@@ -257,7 +257,6 @@ def on_connect(client: mqtt.Client, userdata, flags: dict, rc: int):
     client.subscribe("openWB/set/#", 2)
     client.subscribe("openWB/config/set/#", 2)
     if str(sys.argv[1]) == "speicher_hoymiles":
-        # log.info (B2_id1 + " xxx " + B2_top1 + " xxx " + B2_top2)
         client.subscribe(B2_top1, 2)
         client.subscribe(B2_top2, 2)
 
