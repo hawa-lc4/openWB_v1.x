@@ -156,6 +156,7 @@ start() {
 	fi
 
 	rfidSetup "$rfidakt" 0 "$rfidlist"
+	openwbDebugLog "MAIN" 0 "Starting OpenWB services finished"
 }
 
 case "$1" in
