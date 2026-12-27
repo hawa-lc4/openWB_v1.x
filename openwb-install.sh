@@ -6,6 +6,9 @@
 
 source /home/pi/openwb1-venv/bin/activate
 
+# print command in shell script and wait for confirmation before executing it:
+# trap 'read -p "run: $BASH_COMMAND"' DEBUG
+
 echo "install required packages..."
 sudo apt update
 sudo apt install -qy vim bc apache2 php php-gd php-curl php-xml php-json libapache2-mod-php jq raspberrypi-kernel-headers i2c-tools git mosquitto mosquitto-clients socat sshpass python3-lxml

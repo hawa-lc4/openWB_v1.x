@@ -41,15 +41,15 @@ Software:
 
 Installiertes Raspbian (Debian) auf einem Raspberry Pi 4B.
 
-Installationsanleitung für Windows: http://openwb.de/main/wp-content/uploads/2019/07/install_openWB_v2.pdf
+Installationsanleitung: http://openwb.de/main/wp-content/uploads/2019/07/install_openWB_v2.pdf
 
-Raspbian installieren aktuell werden in der Version 1.9 nur Stretch (bevorzugt) und Buster unterstützt.
+Offiziell werden für die openWB Version 1.9 nur die OS Debian 7 Stretch (bevorzugt) und 6Buster unterstützt.
 Diese Variante nutzt Debian 12 (bookworm).
 Die entscheidende Anpassung ist das Python3 in der Version 3.11.2 für den Benutzer pi in einem virtuellen environment installiert ist.
 In diesem virt. env. werden dann auch alle von openWB benötigten Python Pakete in älteren Versionen installiert.
-Die Basis Pakete installiert die "openwb-install.sh"; falls man eigene Pakete zur Verwendung in openWB installieren möchte müssen diese ebenfalls in dieses virtuelle env. installiert werden.
+Die Basis Pakete installiert die "openwb-install.sh"; falls man eigene Python Pakete zur Verwendung in openWB installieren möchte müssen diese ebenfalls in dieses virtuelle environment installiert werden.
 Dieses Vorgehen erfordert dann noch geringe Anpassungen in allen shell-Skripten die python Kommandos aufrufen.
-OpenWB 1.9.304 läuft dann grundsätzlich aber ohne weitere Anpassungen in den Python Skripten.
+OpenWB 1.9.304 läuft dann grundsätzlich und ohne weitere Anpassungen in den Python Skripten.
 
 Raspian:
 
@@ -62,8 +62,10 @@ Als dieser Benutzer anmelden und in der Shell folgendes eingeben:
 	cd ~ && curl -s https://raw.githubusercontent.com/hawa-lc4/openWB_v1.x/adapt_RPI-4B/openwb-install.sh > openwb-install.sh
 	chmod +x openwb-install.sh && ./openwb-install.sh
 
+	(alternativ:  curl -s https://raw.githubusercontent.com/hawa-lc4/openWB_v1.x/adapt_RPI-4B/openwb-install.sh | sudo sh)
 
-Crontab anpassen:
+
+Crontab für Benutzer pi anpassen:
 
 	crontab -e
 
@@ -96,6 +98,7 @@ Hierzu müssen schließende Taster von GND (Pin 34) nach Gpio X  angeschlossen w
 
 Ebenso ist es möglich die Ladezutände der Wallbox(en) nicht nur durch ein Display oder Web-UI anzuzeigen
 sondern auch über LEDs. Dazu das Skript runs/leds.py und die entsprechenden "main.sh" der Ladepunkte entsprechend anpassen.
+Diese Funktion ist in dieser Variante für 2 Ladepunkte mit Heidelberg EnergyControl Wallboxen realisiert.
 
 
 # Module erstellen
@@ -171,4 +174,4 @@ Fronius bietet eine Json API an. Diese wird hier auf die Werte die gebraucht wer
 
 
 P.S. openWB 2.x ist für mich leider KEINE Option mehr; siehe Nutzungsbedingungen. :(
-
+Aus meiner Sicht hat sich openWB hier zu weit vom open-source Gedanken entfernt und komerzialisiert. Schade.
