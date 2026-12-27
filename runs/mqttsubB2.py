@@ -15,7 +15,6 @@ import paho.mqtt.client as mqtt
 
 from modules.common.store.ramdisk import files
 
-inaction = 0
 openwb_conf_file = "/var/www/html/openWB/openwb.conf"
 lock = threading.Lock()
 RAMDISK_PATH = Path(__file__).resolve().parents[1] / "ramdisk"
@@ -50,6 +49,7 @@ medianSocB2 = 0
 evuWatt = 0
 battWatt = 0
 newPwrB2 = 0
+noMessageB2 = 0
 B2_id1 = get_config_value("speicher_hoymiles_id1").strip()
 B2_top1s = "homeassistant/sensor/" + B2_id1 + "/quick/state"
 B2_top1p = "homeassistant/number/" + B2_id1 + "/power_ctrl/set"
@@ -74,13 +74,26 @@ def on_message(client: mqtt.Client, userdata, msg: mqtt.MQTTMessage):
         global evuWatt
         global battWatt
         global newPwrB2
+        global noMessageB2
 
         try:
-            # setTopicCleared = False
+            if (noMessageB2 >= 7):
+                log.debug("Topic-B2: no messages from Batt2!")
+                f = open('/var/www/html/openWB/ramdisk/speicherleistung2', 'w')
+                f.write(str(0))
+                f.close()
+                medianSocB2 = int(medianSocB2 / medianInterval)
+                f = open('/var/www/html/openWB/ramdisk/speichersoc2', 'w')
+                f.write(str(0))
+                f.close()
+                client.publish(str(B2_top1p), str(0), qos=0, retain=True)
+                noMessageB2 = 0
+
             # log all messages before any error forces this process to die
             # but not flooding mqtt.log with messages from HiBattery every second
             if (msg.topic != B2_top1s):
                 log.debug("Topic-B2: %s, Message: %s", msg.topic, msg.payload.decode("utf-8"))
+                noMessageB2 += 1
 
             if (msg.topic == "openWB/evu/W"):
                 evuWatt = int(msg.payload.decode("utf-8"))
@@ -91,6 +104,7 @@ def on_message(client: mqtt.Client, userdata, msg: mqtt.MQTTMessage):
             if (msg.topic == B2_top1s):
                 payload = msg.payload.decode("utf-8")
                 json_payload = json_loads(str(payload))
+                noMessageB2 = 0
                 if medianCountB2 < medianInterval:
                     medianPowerB2 = medianPowerB2 + int(json_payload['sys_plug_p'])
                     medianSocB2 = medianSocB2 + int(json_payload['sys_soc'])
@@ -137,11 +151,8 @@ def on_message(client: mqtt.Client, userdata, msg: mqtt.MQTTMessage):
                         newPwrB2 = -1200
                     client.publish(str(B2_top1p), str(newPwrB2), qos=0, retain=True)
 
-            # clear all set topics if not already done
-            # if not setTopicCleared:
-            #     client.publish(msg.topic, "", qos=2, retain=True)
         except Exception:
-            log.exception("Error handling MQTT-Message")
+            log.exception("Error handling B2 MQTT-Message")
         finally:
             lock.release()
 
