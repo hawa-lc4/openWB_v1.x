@@ -1,10 +1,17 @@
 #!/bin/bash
-# this script is called from loadvars.sh 
+# this script is called from loadvars.sh @592
 
 source /home/pi/openwb1-venv/bin/activate
 
 rekwh='^[-+]?[0-9]+\.?[0-9]*$'
-stb=`cat /var/www/html/openWB/ramdisk/llstandby`
+stb=$(</var/www/html/openWB/ramdisk/llstandby)
+nbl=$(</var/www/html/openWB/ramdisk/lp1enabled)
+
+if (( $nbl == 1 )); then
+  python /var/www/html/openWB/runs/leds.py aus3
+else
+  python /var/www/html/openWB/runs/leds.py an3
+fi
 
 if (( $stb >= 4 )); then
   exit 4
@@ -15,6 +22,7 @@ output=$(python3 /var/www/html/openWB/modules/wbeclp1/readwbec.py $wbeclp1ip $wb
 if [ -z "${output}" ]; then
   stb=$((stb + 1))
   echo "$stb" > /var/www/html/openWB/ramdisk/llstandby
+  python /var/www/html/openWB/runs/leds.py aus
   exit 2
 fi
 echo 0 > /var/www/html/openWB/ramdisk/llstandby
@@ -27,21 +35,24 @@ while read -r line; do
         echo 1 > /var/www/html/openWB/ramdisk/plugstat
         echo 0 > /var/www/html/openWB/ramdisk/chargestat
         python /var/www/html/openWB/runs/leds.py an1
+        python /var/www/html/openWB/runs/leds.py aus2
         ;;
       6)
         echo 1 > /var/www/html/openWB/ramdisk/plugstat
         echo 1 > /var/www/html/openWB/ramdisk/chargestat
         python /var/www/html/openWB/runs/leds.py an1
+        python /var/www/html/openWB/runs/leds.py aus2
         ;;
       7)
         echo 1 > /var/www/html/openWB/ramdisk/plugstat
         echo 1 > /var/www/html/openWB/ramdisk/chargestat
-        python /var/www/html/openWB/runs/leds.py an12
+        python /var/www/html/openWB/runs/leds.py aus1
+        python /var/www/html/openWB/runs/leds.py an2
         ;;
       *)
         echo 0 > /var/www/html/openWB/ramdisk/plugstat
         echo 0 > /var/www/html/openWB/ramdisk/chargestat
-        python /var/www/html/openWB/runs/leds.py aus
+        python /var/www/html/openWB/runs/leds.py aus12
         ;;
     esac
   fi

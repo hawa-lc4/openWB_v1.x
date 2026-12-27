@@ -1,10 +1,17 @@
 #!/bin/bash
-# this script is called from loadvars.sh
+# this script is called from loadvars.sh @665
 
 source /home/pi/openwb1-venv/bin/activate
 
 rekwh='^[-+]?[0-9]+\.?[0-9]*$'
-stb=`cat /var/www/html/openWB/ramdisk/llstandbys1`
+stb=$(</var/www/html/openWB/ramdisk/llstandby)
+nbl=$(</var/www/html/openWB/ramdisk/lp1enabled)
+
+if (( $nbl == 1 )); then
+  python /var/www/html/openWB/runs/leds.py aus3 lp2
+else
+  python /var/www/html/openWB/runs/leds.py an3 lp2
+fi
 
 if (( $stb >= 4 )); then
   exit 4
@@ -15,6 +22,7 @@ output=$(python3 /var/www/html/openWB/modules/wbeclp2/readwbec.py $wbeclp2ip $wb
 if [ -z "${output}" ]; then
   stb=$((stb + 1))
   echo "$stb" > /var/www/html/openWB/ramdisk/llstandbys1
+  python /var/www/html/openWB/runs/leds.py aus lp2
   exit 2
 fi
 echo 0 > /var/www/html/openWB/ramdisk/llstandbys1
@@ -26,22 +34,25 @@ while read -r line; do
       4 | 5)
         echo 1 > /var/www/html/openWB/ramdisk/plugstats1
         echo 0 > /var/www/html/openWB/ramdisk/chargestats1
-        python /var/www/html/openWB/runs/ledss1.py an1
+        python /var/www/html/openWB/runs/leds.py an1 lp2
+        python /var/www/html/openWB/runs/leds.py aus2 lp2
         ;;
       6)
         echo 1 > /var/www/html/openWB/ramdisk/plugstats1
         echo 1 > /var/www/html/openWB/ramdisk/chargestats1
-        python /var/www/html/openWB/runs/ledss1.py an1
+        python /var/www/html/openWB/runs/leds.py an1 lp2
+        python /var/www/html/openWB/runs/leds.py aus2 lp2
         ;;
       7)
         echo 1 > /var/www/html/openWB/ramdisk/plugstats1
         echo 1 > /var/www/html/openWB/ramdisk/chargestats1
-        python /var/www/html/openWB/runs/ledss1.py an12
+        python /var/www/html/openWB/runs/leds.py aus1 lp2
+        python /var/www/html/openWB/runs/leds.py an2 lp2
         ;;
       *)
         echo 0 > /var/www/html/openWB/ramdisk/plugstats1
         echo 0 > /var/www/html/openWB/ramdisk/chargestats1
-        python /var/www/html/openWB/runs/ledss1.py aus
+        python /var/www/html/openWB/runs/leds.py aus12 lp2
         ;;
     esac
   fi

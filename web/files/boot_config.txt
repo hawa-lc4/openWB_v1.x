@@ -1,7 +1,12 @@
 # openwb - begin
 # openwb-version:1
-# Do not edit this section! We need begin/end and version for proper updates!
+# Do not edit the TEXT this section! We need begin/end and version for proper updates!
 [all]
-gpio=4,5,6,17,26,27=op,dl
-gpio=16,19,20,21=ip,pu
+# set GPIOs output for status LED on LP1 (rt,gn,bl) next; put changes also to leds.py
+gpio=0,5,6=op,dh
+# set GPIOs output for status LED on LP2 (rt,gn,bl) next; put changes also to leds.py
+gpio=27,22,26=op,dh
+# set other GPIOs here
+gpio=17=op,dh
+gpio=4=ip,np
 # openwb - end

@@ -346,6 +346,7 @@ initRamdisk(){
 	echo -1 > $RamdiskPath/mqttgelrlp1
 	echo -1 > $RamdiskPath/mqttgelrlp2
 	echo -1 > $RamdiskPath/mqttgelrlp3
+	echo -1 > $RamdiskPath/mqttladeleistung
 	echo -1 > $RamdiskPath/mqttladeleistunglp1
 	echo -1 > $RamdiskPath/mqttladeleistungs1
 	echo -1 > $RamdiskPath/mqttladeleistungs2
@@ -365,7 +366,9 @@ initRamdisk(){
 	echo -1 > $RamdiskPath/mqttsoc1
 	echo -1 > $RamdiskPath/mqttspeicherleistung
 	echo -1 > $RamdiskPath/mqttspeicherleistung1
+	echo -1 > $RamdiskPath/mqttspeicherleistung2
 	echo -1 > $RamdiskPath/mqttspeichervorhanden
+	echo -1 > $RamdiskPath/mqttspeicher2vorhanden
 	echo -1 > $RamdiskPath/mqttlastmanagement
 	echo -1 > $RamdiskPath/mqttlastmanagements1
 	echo -1 > $RamdiskPath/mqttlastmanagements2
@@ -376,9 +379,11 @@ initRamdisk(){
 	echo -1 > $RamdiskPath/mqttlastmanagementlp8
 	echo -1 > $RamdiskPath/mqttspeichersoc
 	echo -1 > $RamdiskPath/mqttspeichersoc1
+	echo -1 > $RamdiskPath/mqttspeichersoc2
 	echo -1 > $RamdiskPath/mqttrfidlasttag
 	echo -1 > $RamdiskPath/mqttrfidlp1
 	echo -1 > $RamdiskPath/mqttrfidlp2
+	echo -1 > $RamdiskPath/mqttslavemode
 
 	# rfid
 	echo "$rfidlist" > $RamdiskPath/rfidlist
@@ -436,6 +441,7 @@ initRamdisk(){
 	echo 0 > $RamdiskPath/autolocktimer
 	echo 0 > $RamdiskPath/blockall
 	echo 0 > $RamdiskPath/date-live.graph
+	echo 0 > $RamdiskPath/soc1-live.graph
 	echo 0 > $RamdiskPath/date.graph
 	echo 0 > $RamdiskPath/devicetotal_watt
 	echo 0 > $RamdiskPath/etprovidermaxprice

@@ -95,8 +95,7 @@ Hierzu müssen schließende Taster von GND (Pin 34) nach Gpio X  angeschlossen w
 	
 
 Ebenso ist es möglich die Ladezutände der Wallbox(en) nicht nur durch ein Display oder Web-UI anzuzeigen
-sondern auch über LEDs. Dazu die Skripte runs/leds.py bzw. runs/ledss1.py anpassen entsprechend konfigurieren.
-(Diese Komponente ist nuch eine Baustelle!)
+sondern auch über LEDs. Dazu das Skript runs/leds.py und die entsprechenden "main.sh" der Ladepunkte entsprechend anpassen.
 
 
 # Module erstellen

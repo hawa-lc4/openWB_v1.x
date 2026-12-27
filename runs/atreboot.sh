@@ -250,9 +250,9 @@ at_reboot() {
 
 	# check for led handler
 	if ((ledsakt == 1)); then
-		echo "led..."
+		echo "LED..."
 		python "$OPENWBBASEDIR/runs/leds.py" startup
-		python "$OPENWBBASEDIR/runs/ledss1.py" startup
+		python "$OPENWBBASEDIR/runs/leds.py" startup lp2
 	fi
 
 	# setup timezone; also here: all to be done in openwb-install.sh!

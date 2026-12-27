@@ -4,12 +4,14 @@
 # needed by openWB 1.9. The depending packages are listed in newly created file 'python-requirements.txt'.
 # For more detailed information about changes regarding OS Debian 12 see also 'adapt_RPI-4B.txt'.
 
+source /home/pi/openwb1-venv/bin/activate
+
 echo "install required packages..."
 sudo apt update
-sudo apt -q -y install vim bc apache2 php php-gd php-curl php-xml php-json libapache2-mod-php jq raspberrypi-kernel-headers i2c-tools git mosquitto mosquitto-clients socat sshpass python3-lxml
+sudo apt install -qy vim bc apache2 php php-gd php-curl php-xml php-json libapache2-mod-php jq raspberrypi-kernel-headers i2c-tools git mosquitto mosquitto-clients socat sshpass python3-lxml
 if [ ! -f /home/pi/ssl_patched ]; then
 	# sudo apt-get -qq install -y openssl libcurl3 curl libgcrypt20 libgnutls30 libssl1.1 libcurl3-gnutls libssl1.0.2 php7.0-cli php7.0-gd php7.0-opcache php7.0 php7.0-common php7.0-json php7.0-readline php7.0-xml php7.0-curl libapache2-mod-php7.0
-	sudo apt -q -y install openssl curl libgcrypt20 libgnutls30 libssl1.1 libcurl3-gnutls
+	sudo apt install -qy openssl curl libgcrypt20 libgnutls30 libssl1.1 libcurl3-gnutls
 	touch /home/pi/ssl_patched
 fi
 echo "...done"
@@ -26,7 +28,6 @@ else
 fi
 
 echo "check for i2c bus"
-echo "enabling and access to i2c bus components is done by raspi-config!"
 # if grep -Fxq "i2c-bcm2835" /etc/modules
 # then
 # 	echo "...ok"
@@ -37,6 +38,7 @@ echo "enabling and access to i2c bus components is done by raspi-config!"
 # 	echo "dtparam=i2c1=on" >> /etc/modules
 # 	echo "dtparam=i2c_arm=on" >> /etc/modules
 # fi
+echo "enabling and configuration of i2c bus components is done by raspi-config and stored in /boot/firmware/config.txt!"
 
 echo "check for initial git clone"
 if [ ! -d /var/www/html/openWB/web ]; then
@@ -55,18 +57,20 @@ then
 fi
 
 echo "check for ramdisk" 
-if grep -Fxq "tmpfs /var/www/html/openWB/ramdisk tmpfs nodev,nosuid,size=32M 0 0" /etc/fstab 
+if ! grep -Fxq "tmpfs /var/www/html/openWB/ramdisk tmpfs nodev,nosuid,size=32M 0 0" /etc/fstab 
 then
-	echo "...ok"
-else
-	sudo mkdir -p /var/www/html/openWB/ramdisk
 	sudo /bin/su -c "echo 'tmpfs /var/www/html/openWB/ramdisk tmpfs nodev,nosuid,size=32M 0 0' >> /etc/fstab"
-	sudo mount -a
-	echo "0" > /var/www/html/openWB/ramdisk/ladestatus
-	echo "0" > /var/www/html/openWB/ramdisk/llsoll
-	echo "0" > /var/www/html/openWB/ramdisk/soc
-	echo "...created"
 fi
+if ! [ -d /var/www/html/openWB/ramdisk ]
+then
+	sudo mkdir -p /var/www/html/openWB/ramdisk
+fi
+sudo mount -a
+echo "0" > /var/www/html/openWB/ramdisk/ladestatus
+echo "0" > /var/www/html/openWB/ramdisk/llsoll
+echo "0" > /var/www/html/openWB/ramdisk/soc
+echo "...created"
+
 
 # start mosquitto
 sudo service mosquitto start
@@ -87,7 +91,7 @@ else
 fi
 
 #prepare for Buster or whatever
-echo -n "fix upload limit..."
+echo -n "fix upload limit of php components ..."
 if [ -d "/etc/php/7.0/" ]; then
 	echo "OS Stretch (Debian 9)"
 	sudo /bin/su -c "echo 'upload_max_filesize = 300M' > /etc/php/7.0/apache2/conf.d/20-uploadlimit.ini"
@@ -130,7 +134,28 @@ else
 fi
 echo "...done"
 
-sudo /bin/su -c "echo 'www-data ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers.d/010_pi-nopasswd"
+if ! sudo grep -Fq "www-data" /etc/sudoers.d/010_pi-nopasswd
+then
+	sudo chmod +w /etc/sudoers.d/010_pi-nopasswd
+	myHostName=`hostname`
+	sudo /bin/su -c "echo 'www-data $myHostName=(ALL) NOPASSWD: ALL' >> /etc/sudoers.d/010_pi-nopasswd"
+	sudo chmod -w /etc/sudoers.d/010_pi-nopasswd
+fi
+# avoid flooding of journald logfile by calling regel.sh
+if ! sudo grep -Fq "Defaults:pi " /etc/sudoers.d/010_pi-nopasswd
+then
+	sudo chmod +w /etc/sudoers.d/010_pi-nopasswd
+	sudo /bin/su -c "sed -i '1s/.*$/Defaults:pi !logfile, !syslog\n&/g' /etc/sudoers.d/010_pi-nopasswd"
+	sudo chmod -w /etc/sudoers.d/010_pi-nopasswd
+fi
+if ! grep -Fq "quiet uid = 0 ruser = pi" /etc/pam.d/common-session-noninteractive
+then
+BAUSTELLE:!:
+session [success=2 default=ignore] pam_succeed_if.so service in cron:sudo quiet uid = 0 ruser = pi
+session [success=1 default=ignore] pam_succeed_if.so service in cron:sudo quiet user = pi
+session required        pam_unix.so
+
+fi
 
 chmod 777 /var/www/html/openWB/openwb.conf
 chmod +x /var/www/html/openWB/modules/*
