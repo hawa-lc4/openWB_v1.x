@@ -303,6 +303,7 @@ initRamdisk(){
 	echo 0 > $RamdiskPath/pvcounter
 	echo 0 > $RamdiskPath/pvecounter
 	echo 0 > $RamdiskPath/pvkwh
+	echo 0 > $RamdiskPath/pvallwh
 	echo 0 > $RamdiskPath/pvkwhk
 	echo 0 > $RamdiskPath/pvkwhk1
 	echo 0 > $RamdiskPath/pvkwhk2
