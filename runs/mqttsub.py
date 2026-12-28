@@ -48,6 +48,8 @@ if str(sys.argv[1]) == "speicher_hoymiles":
     B2_id1 = get_config_value("speicher_hoymiles_id1").strip()
     B2_top1 = "homeassistant/select/" + B2_id1 + "/ems_mode/command"
     B2_top2 = "homeassistant/sensor/" + B2_id1 + "/device/state"
+    client.publish(B2_top1, "mqtt_ctrl", qos=2, retain=True)
+
 
 def get_serial():
     # Extract serial from cpuinfo file
@@ -64,7 +66,6 @@ ip_allowed = r'^[0-9.]+$'
 name_allowed = r'^[a-zA-Z ]+$'
 name_number_allowed = r'^[0-9a-zA-Z ]+$'
 email_allowed = r'^([\w\.]+)([\w]+)@(\w{2,})\.(\w{2,})$'
-client.publish(B2_top1, "mqtt_ctrl", qos=2, retain=True)
 
 Validator = Callable[[str], Any]
 
@@ -1287,27 +1288,28 @@ def on_message(client: mqtt.Client, userdata, msg: mqtt.MQTTMessage):
                     f.write(msg.payload.decode("utf-8"))
                     f.close()
             # start with messages related to 2nd Battery Hoymiles HiBattery 1920 AC
-            if (msg.topic == B2_top1):
-                setTopicCleared = True
-                payload = msg.payload.decode("utf-8")
-                if payload != 'mqtt_ctrl':
-                    client.publish(B2_top1, "mqtt_ctrl", qos=2, retain=True)
-            if (msg.topic == B2_top2):
-                setTopicCleared = True
-                payload = msg.payload.decode("utf-8")
-                json_payload = json_loads(str(payload))
-                f = open('/var/www/html/openWB/ramdisk/speicheriDwh2', 'w')
-                f.write(str(json_payload['grid'][0]['ein']))
-                f.close()
-                f = open('/var/www/html/openWB/ramdisk/speichereDwh2', 'w')
-                f.write(str(json_payload['grid'][0]['eout']))
-                f.close()
-                f = open('/var/www/html/openWB/ramdisk/speicherikwh2', 'w')
-                f.write(str(json_payload['grid'][0]['etin']))
-                f.close()
-                f = open('/var/www/html/openWB/ramdisk/speicherekwh2', 'w')
-                f.write(str(json_payload['grid'][0]['etout']))
-                f.close()
+            if str(sys.argv[1]) == "speicher_hoymiles":
+                if (msg.topic == B2_top1):
+                    setTopicCleared = True
+                    payload = msg.payload.decode("utf-8")
+                    if payload != 'mqtt_ctrl':
+                        client.publish(B2_top1, "mqtt_ctrl", qos=2, retain=True)
+                if (msg.topic == B2_top2):
+                    setTopicCleared = True
+                    payload = msg.payload.decode("utf-8")
+                    json_payload = json_loads(str(payload))
+                    f = open('/var/www/html/openWB/ramdisk/speicheriDwh2', 'w')
+                    f.write(str(json_payload['grid'][0]['ein']))
+                    f.close()
+                    f = open('/var/www/html/openWB/ramdisk/speichereDwh2', 'w')
+                    f.write(str(json_payload['grid'][0]['eout']))
+                    f.close()
+                    f = open('/var/www/html/openWB/ramdisk/speicherikwh2', 'w')
+                    f.write(str(json_payload['grid'][0]['etin']))
+                    f.close()
+                    f = open('/var/www/html/openWB/ramdisk/speicherekwh2', 'w')
+                    f.write(str(json_payload['grid'][0]['etout']))
+                    f.close()
             # end messages related to 2nd Battery Hoymiles HiBattery 1920 AC
             if (msg.topic == "openWB/set/evu/W"):
                 if (float(msg.payload) >= -100000 and float(msg.payload) <= 100000):
