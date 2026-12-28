@@ -23,10 +23,10 @@ apt_install() {
 
 echo "install required packages..."
 sudo apt update
-sudo apt_install vim bc apache2 php php-gd php-curl php-xml php-json libapache2-mod-php jq raspberrypi-kernel-headers i2c-tools git mosquitto mosquitto-clients socat sshpass python3-lxml
+apt_install vim bc apache2 php php-gd php-curl php-xml php-json libapache2-mod-php jq raspberrypi-kernel-headers i2c-tools git mosquitto mosquitto-clients socat sshpass python3-lxml
 if [ ! -f /home/pi/ssl_patched ]; then
 	# sudo apt-get -qq install -y openssl libcurl3 curl libgcrypt20 libgnutls30 libssl1.1 libcurl3-gnutls libssl1.0.2 php7.0-cli php7.0-gd php7.0-opcache php7.0 php7.0-common php7.0-json php7.0-readline php7.0-xml php7.0-curl libapache2-mod-php7.0
-	sudo apt_install openssl curl libgcrypt20 libgnutls30 libssl1.1 libcurl3-gnutls
+	apt_install openssl curl libgcrypt20 libgnutls30 libssl1.1 libcurl3-gnutls
 	touch /home/pi/ssl_patched
 fi
 echo "...done"
@@ -151,7 +151,7 @@ elif [ -d /home/pi/openwb1-venv ]; then
 	pip3 install -r python-requirements.txt
 	pip3 install --upgrade urllib3
 else
-	sudo apt_install python3-venv
+	apt_install python3-venv
 	python3 -m venv /home/pi/openwb1-venv
 	source /home/pi/openwb1-venv/bin/activate
 	cd /var/www/html/openWB
@@ -178,12 +178,12 @@ then
 fi
 if ! grep -Fq "quiet uid = 0 ruser = pi" /etc/pam.d/common-session-noninteractive || ! grep -Fq "quiet user = pi" /etc/pam.d/common-session-noninteractive
 then
-echo "further it is good advice to prevent journald log files from being flooded by activities of user pi"
-echo "to add the following lines to '/etc/pam.d/common-session-noninteractive' right above the entry:"
-echo "'session required        pam_unix.so'"
-echo "'session [success=2 default=ignore] pam_succeed_if.so service in cron:sudo quiet uid = 0 ruser = pi'"
-echo "'session [success=1 default=ignore] pam_succeed_if.so service in cron:sudo quiet user = pi'"
-echo "please make sure this change is not conflicting with other customized entries there."
+	echo "further it is good advice to prevent journald log files from being flooded by activities of user pi"
+	echo "to add the following lines to '/etc/pam.d/common-session-noninteractive' right above the entry:"
+	echo "'session required        pam_unix.so'"
+	echo "'session [success=2 default=ignore] pam_succeed_if.so service in cron:sudo quiet uid = 0 ruser = pi'"
+	echo "'session [success=1 default=ignore] pam_succeed_if.so service in cron:sudo quiet user = pi'"
+	echo "please make sure this change is not conflicting with other customized entries there."
 fi
 
 chmod 777 /var/www/html/openWB/openwb.conf

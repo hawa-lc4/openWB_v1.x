@@ -43,9 +43,12 @@ Installiertes Raspbian (Debian) auf einem Raspberry Pi 4B.
 
 Installationsanleitung: http://openwb.de/main/wp-content/uploads/2019/07/install_openWB_v2.pdf
 
-Offiziell werden für die openWB Version 1.9 nur die OS Debian 7 Stretch (bevorzugt) und 6Buster unterstützt.
-Diese Variante nutzt Debian 12 (bookworm).
-Die entscheidende Anpassung ist das Python3 in der Version 3.11.2 für den Benutzer pi in einem virtuellen environment installiert ist.
+Offiziell werden für die openWB Version 1.9 nur die OS Debian 7 (Stretch; bevorzugt) und 6 (Buster) unterstützt.
+Diese Variante nutzt Debian 12 (Bookworm).
+Sie sollte auch auf Debian 11 (Bullseye) laufen; erste Tests wurden auf dieser OS Version durchgeführt.
+Geplant ist auch die Anpassung an neuere Versionen von Debian (13 - Trixie, .....)
+
+Die entscheidende Anpassung ist das hier Python3 in der aktuellen Version (Bookworm: 3.11.2) für den Benutzer pi in einem virtuellen environment installiert ist.
 In diesem virt. env. werden dann auch alle von openWB benötigten Python Pakete in älteren Versionen installiert.
 Die Basis Pakete installiert die "openwb-install.sh"; falls man eigene Python Pakete zur Verwendung in openWB installieren möchte müssen diese ebenfalls in dieses virtuelle environment installiert werden.
 Dieses Vorgehen erfordert dann noch geringe Anpassungen in allen shell-Skripten die python Kommandos aufrufen.
@@ -64,14 +67,15 @@ Als dieser Benutzer anmelden und in der Shell folgendes eingeben:
 	cd ~ && curl -s https://raw.githubusercontent.com/hawa-lc4/openWB_v1.x/adapt_RPI-4B/openwb-install.sh > openwb-install.sh
 	chmod +x openwb-install.sh && ./openwb-install.sh
 
-	(alternativ:  curl -s https://raw.githubusercontent.com/hawa-lc4/openWB_v1.x/adapt_RPI-4B/openwb-install.sh | sudo bash)
+Alternativ:
+  curl -s https://raw.githubusercontent.com/hawa-lc4/openWB_v1.x/adapt_RPI-4B/openwb-install.sh | sudo bash
 
 
 Crontab für Benutzer pi anpassen:
 
 	crontab -e
 
-hier einfügen:
+hier anfügen:
 
 	* * * * * /var/www/html/openWB/regel.sh >> /var/log/openWB.log 2>&1 
 	* * * * * sleep 10 && /var/www/html/openWB/regel.sh >> /var/log/openWB.log 2>&1 
@@ -85,16 +89,13 @@ hier einfügen:
 Der Raspberry funktioniert zuverlässig mit gutem WLAN. Kabel-Lan ist zu bevorzugen.
 
 Taster am Raspberry zur Einstellung des Lademodi:
-(diese Komponente wurde hier nicht angepasst; erfordert also Eigeninitiative wenn sie verwendet werden soll)
-Der Lademodi kann nicht nur über die Weboberfläche sondern auch an der openWB direkt eingestellt werden.
+(diese Komponente wird hier nicht verwendet oder angepaßt; erfordert also Eigeninitiative wenn sie verwendet werden soll)
+Der Lademodi kann damit nicht nur über die Weboberfläche sondern auch an der openWB direkt eingestellt werden.
 Hierzu müssen schließende Taster von GND (Pin 34) nach Gpio X  angeschlossen werden.
 
 	SofortLaden GPIO 12, PIN 32
-
 	Min+PV GPIO 16, PIN 36
-
 	NurPV GPIO 6, Pin 31
-
 	Aus Gpio 13, Pin 33
 	
 
@@ -175,5 +176,5 @@ Fronius bietet eine Json API an. Diese wird hier auf die Werte die gebraucht wer
 
 
 
-P.S. openWB 2.x ist für mich leider KEINE Option mehr; siehe Nutzungsbedingungen. :(
+P.S. openWB 2.x ist für mich leider KEINE Option mehr; siehe Nutzungsbedingungen. :(   
 Aus meiner Sicht hat sich openWB hier zu weit vom open-source Gedanken entfernt und komerzialisiert. Schade.
