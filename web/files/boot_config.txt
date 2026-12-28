@@ -1,6 +1,6 @@
 # openwb - begin
 # openwb-version:1
-# Do not edit the TEXT this section! We need begin/end and version for proper updates!
+# Do not edit the TEXT in this section! We need begin/end and version for proper updates!
 [all]
 # set GPIOs output for status LED on LP1 (rt,gn,bl) next; put changes also to leds.py
 gpio=0,5,6=op,dh
