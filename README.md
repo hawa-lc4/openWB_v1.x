@@ -51,9 +51,11 @@ Die Basis Pakete installiert die "openwb-install.sh"; falls man eigene Python Pa
 Dieses Vorgehen erfordert dann noch geringe Anpassungen in allen shell-Skripten die python Kommandos aufrufen.
 OpenWB 1.9.304 läuft dann grundsätzlich und ohne weitere Anpassungen in den Python Skripten.
 
-Raspian:
+Raspian (die "full" variante ist nicht erforderlich, der Desktop sollte aber enthalten sein):
 
-	http://downloads.raspberrypi.org/raspbian_full/images/
+  https://downloads.raspberrypi.com/raspios_oldstable_arm64/images/raspios_oldstable_arm64-2026-12-23/2026-12-23-raspios-bookworm-arm64.img.xz
+	oder
+  https://www.raspberrypi.com/software/operating-systems/
 
 Vorausgesetzt wird das ein Benutzer 'pi' mit der Gruppe 'pi' eingerichtet ist.
 
@@ -62,7 +64,7 @@ Als dieser Benutzer anmelden und in der Shell folgendes eingeben:
 	cd ~ && curl -s https://raw.githubusercontent.com/hawa-lc4/openWB_v1.x/adapt_RPI-4B/openwb-install.sh > openwb-install.sh
 	chmod +x openwb-install.sh && ./openwb-install.sh
 
-	(alternativ:  curl -s https://raw.githubusercontent.com/hawa-lc4/openWB_v1.x/adapt_RPI-4B/openwb-install.sh | sudo sh)
+	(alternativ:  curl -s https://raw.githubusercontent.com/hawa-lc4/openWB_v1.x/adapt_RPI-4B/openwb-install.sh | sudo bash)
 
 
 Crontab für Benutzer pi anpassen:
