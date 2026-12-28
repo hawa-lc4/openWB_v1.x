@@ -17,6 +17,7 @@ apt_install() {
     done
     if (("${#pkgs[@]}")); then
 				echo "installing now: ${pkgs[@]}"
+				sleep 5
         sudo apt install -qy "${pkgs[@]}"
     fi
 }
@@ -59,6 +60,10 @@ echo "check for initial git clone"
 if [ ! -d /var/www/html/openWB/web ]; then
 	cd /var/www/html/
 	sudo git clone https://github.com/hawa-lc4/openWB_v1.x.git --branch adapt_RPI-4B openWB
+	if [ $? != 0 ]; then
+		echo "Error cloning repository; pls. fix folder /var/www/html/openWB"
+		exit 1
+	fi
 	sudo chown -R pi:pi openWB 
 	echo "... git cloned"
 else
@@ -143,19 +148,17 @@ fi
 echo "installing python packages and create Python virtual environment for openWB 1.9"
 if [ `whoami` != "pi" ]; then
 	echo "run script as user pi only!"
-	exit
+	exit 2
 elif [ -d /home/pi/openwb1-venv ]; then
 	echo "...Python virtual environment seems already being installed"
 	source /home/pi/openwb1-venv/bin/activate
-	cd /var/www/html/openWB
-	pip3 install -r python-requirements.txt
+	pip3 install -r /var/www/html/openWB/python-requirements.txt
 	pip3 install --upgrade urllib3
 else
 	apt_install python3-venv
 	python3 -m venv /home/pi/openwb1-venv
 	source /home/pi/openwb1-venv/bin/activate
-	cd /var/www/html/openWB
-	pip3 install -r python-requirements.txt
+	pip3 install -r /var/www/html/openWB/python-requirements.txt
 	pip3 install --upgrade urllib3
 fi
 echo "...done"
@@ -192,4 +195,7 @@ chmod +x /var/www/html/openWB/runs/*
 chmod +x /var/www/html/openWB/*.sh
 sudo touch /var/log/openWB.log
 sudo chmod 777 /var/log/openWB.log
-sudo -u pi /var/www/html/openWB/runs/atreboot.sh
+echo -e "Software download and basic configuration is done.\nNow starting openWB the first time."
+echo -e "This will take about 2 minutes, please wait ..."
+sudo -u pi /var/www/html/openWB/runs/atreboot.sh &
+sleep 120

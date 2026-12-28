@@ -9,4 +9,5 @@ jq
 ipparser
 bs4
 pkce
-Adafruit_MCP4725
+Adafruit_PureIO
+Adafruit-MCP4725

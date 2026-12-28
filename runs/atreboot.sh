@@ -200,6 +200,12 @@ at_reboot() {
 
 	# add some crontab entries for user pi
 	echo "crontab 2..."
+	if ! sudo grep -Fq "atreboot.sh" /var/spool/cron/crontabs/pi; then
+		(
+			crontab -l -u pi
+			echo "@reboot $OPENWBBASEDIR/runs/atreboot.sh >> /var/log/openWB.log 2>&1"
+		) | crontab -u pi -
+	fi
 	if ! sudo grep -Fq "cronnightly.sh" /var/spool/cron/crontabs/pi; then
 		(
 			crontab -l -u pi
@@ -210,12 +216,6 @@ at_reboot() {
 		(
 			crontab -l -u pi
 			echo "*/5 * * * * $OPENWBBASEDIR/runs/cron5min.sh >> /var/log/openWB.log 2>&1"
-		) | crontab -u pi -
-	fi
-	if ! sudo grep -Fq "atreboot.sh" /var/spool/cron/crontabs/pi; then
-		(
-			crontab -l -u pi
-			echo "@reboot $OPENWBBASEDIR/runs/atreboot.sh >> /var/log/openWB.log 2>&1"
 		) | crontab -u pi -
 	fi
 
